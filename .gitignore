@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+runs/
+# champions written by `breaker.py darwin`
+models/*_darwin_best.weights.h5

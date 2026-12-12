@@ -1,0 +1,5 @@
+tensorflow-cpu==2.22.0
+keras==3.16.0
+gymnasium==1.4.0
+ale-py==0.12.1
+numpy==2.5.5

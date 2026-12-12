@@ -1,0 +1,4 @@
+-r requirements.txt
+pytest==9.2.0
+matplotlib==3.11.2
+imageio==2.38.2
