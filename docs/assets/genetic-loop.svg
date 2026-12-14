@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" width="1000" height="540" role="img" aria-label="Genetic algorithm loop: a population of 12 networks plays the same 4 fresh games in parallel, fitness is the mean score, networks are ranked; 2 elites are kept, 2 children are bred, 8 mutated copies are made, forming the next generation; every 5 generations the best plays 20 validation games and is saved if it beats the champion">
+<style>.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace}
+.box{fill:#161b22;stroke:#30363d} .hot{fill:#1f1610;stroke:#f47230}
+.t{font-size:14px;font-weight:700;fill:#e6edf3} .s{font-size:12px;fill:#8b949e} .l{font-size:11px;fill:#58a6ff}
+.e{stroke:#8b949e;stroke-width:1.5;fill:none;stroke-dasharray:3 4} .flow{animation:flow 1.2s linear infinite} @keyframes flow{to{stroke-dashoffset:-14}}
+@media (prefers-reduced-motion:reduce){.flow{animation:none}}
+.grp{fill:none;stroke:#30363d;stroke-dasharray:6 5}</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8b949e"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#f47230"/></marker></defs>
+<rect width="1000" height="540" rx="16" fill="#0d1117"/>
+<rect class="box" x="450" y="30" width="300" height="60" rx="8"/><text class="m t" x="600" y="55" text-anchor="middle">Population of 12 networks</text><text class="m s" x="600" y="75" text-anchor="middle">the trained one + 11 mutated copies</text>
+<rect class="grp" x="330" y="128" width="540" height="114" rx="10"/><text class="m s" x="346" y="148" style="font-size:11px;letter-spacing:1px">EVALUATE IN PARALLEL · one process per core</text>
+<rect class="box" x="350" y="165" width="240" height="58" rx="8"/><text class="m t" x="470" y="189" text-anchor="middle">same 4 fresh games</text><text class="m s" x="470" y="208" text-anchor="middle">for every individual</text>
+<rect class="box" x="650" y="165" width="200" height="58" rx="8"/><text class="m t" x="750" y="189" text-anchor="middle">fitness</text><text class="m s" x="750" y="208" text-anchor="middle">= mean score</text>
+<rect class="box" x="540" y="280" width="120" height="40" rx="8"/><text class="m t" x="600" y="305" text-anchor="middle">Rank</text>
+<rect class="box" x="330" y="360" width="180" height="76" rx="8"/><rect x="346" y="374" width="18" height="7" rx="2" fill="#48a048"/><text class="m t" x="370" y="381">2 elites</text><text class="m s" x="346" y="404">kept untouched</text>
+<rect class="box" x="520" y="360" width="180" height="76" rx="8"/><rect x="536" y="374" width="18" height="7" rx="2" fill="#a2a22a"/><text class="m t" x="560" y="381">2 children</text><text class="m s" x="536" y="404">elite + 5 % of the</text><text class="m s" x="536" y="421">other elite's genes</text>
+<rect class="box" x="710" y="360" width="180" height="76" rx="8"/><rect x="726" y="374" width="18" height="7" rx="2" fill="#4248c8"/><text class="m t" x="750" y="381">8 mutated</text><text class="m s" x="726" y="404">copies of the elites,</text><text class="m s" x="726" y="421">3 % of genes nudged</text>
+<rect class="box" x="450" y="472" width="300" height="44" rx="8"/><text class="m t" x="600" y="499" text-anchor="middle">Next generation</text>
+<rect class="box" x="30" y="262" width="260" height="76" rx="8"/><text class="m t" x="46" y="285">Validation</text><text class="m s" x="46" y="307">best plays 20 held-out games:</text><text class="m s" x="46" y="325">better than the champion?</text>
+<rect class="hot" x="40" y="410" width="240" height="48" rx="8"/><rect x="56" y="430" width="18" height="7" rx="2" fill="#f47230"/><text class="m t" x="82" y="439">champion saved</text>
+<path class="e flow" d="M600 90 V126" marker-end="url(#a)"/>
+<path class="e flow" d="M590 194 H648" marker-end="url(#a)"/>
+<path class="e flow" d="M600 242 V278" marker-end="url(#a)"/>
+<path class="e flow" d="M600 320 V340 H420 V358" marker-end="url(#a)"/><path class="e flow" d="M600 340 V358" marker-end="url(#a)"/><path class="e flow" d="M600 340 H800 V358" marker-end="url(#a)"/>
+<path class="e flow" d="M420 436 V454 H800 V436 M600 454 V470" marker-end="url(#a)"/>
+<path class="e flow" d="M750 494 H950 V185 H872" marker-end="url(#a)"/><text class="m l" x="958" y="340" transform="rotate(90 958 340)" text-anchor="middle">repeat</text>
+<path class="e flow" d="M540 300 H292" marker-end="url(#o)" style="stroke:#f47230"/><text class="m l" x="416" y="292" text-anchor="middle">every 5 generations</text>
+<path class="e flow" d="M160 338 V408" marker-end="url(#o)" style="stroke:#f47230"/><text class="m l" x="170" y="378">yes</text>
+</svg>

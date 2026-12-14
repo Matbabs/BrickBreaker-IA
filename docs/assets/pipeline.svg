@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440" width="1000" height="440" role="img" aria-label="Pipeline: the Atari Breakout RAM is reduced to 3 bytes; a hand-written teacher plays and its games scoring at least 100 points become a dataset of about 68k pairs; behaviour cloning trains the policy network; a genetic algorithm evolves it; both networks can play">
+<style>.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace}
+.box{fill:#161b22;stroke:#30363d} .hot{fill:#1f1610;stroke:#f47230}
+.t{font-size:14px;font-weight:700;fill:#e6edf3} .s{font-size:12px;fill:#8b949e} .l{font-size:11px;fill:#58a6ff}
+.e{stroke:#8b949e;stroke-width:1.5;fill:none;stroke-dasharray:3 4} .flow{animation:flow 1.2s linear infinite} @keyframes flow{to{stroke-dashoffset:-14}}
+@media (prefers-reduced-motion:reduce){.flow{animation:none}}</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8b949e"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#f47230"/></marker></defs>
+<rect width="1000" height="440" rx="16" fill="#0d1117"/>
+<rect class="box" x="30" y="40" width="230" height="70" rx="8"/><rect x="46" y="56" width="18" height="7" rx="2" fill="#c84848"/><text class="m t" x="72" y="64">Atari Breakout</text><text class="m s" x="46" y="92">Gymnasium + ALE</text>
+<rect class="box" x="385" y="40" width="230" height="70" rx="8"/><rect x="401" y="56" width="18" height="7" rx="2" fill="#c66c3a"/><text class="m t" x="427" y="64">Read 3 bytes</text><text class="m s" x="401" y="92">ball y · ball x · paddle x</text>
+<rect class="box" x="740" y="40" width="230" height="70" rx="8"/><rect x="756" y="56" width="18" height="7" rx="2" fill="#b47a30"/><text class="m t" x="782" y="64">Teacher</text><text class="m s" x="756" y="92">hand-written rule</text>
+<rect class="box" x="740" y="180" width="230" height="70" rx="8"/><rect x="756" y="196" width="18" height="7" rx="2" fill="#a2a22a"/><text class="m t" x="782" y="204">Dataset</text><text class="m s" x="756" y="232">~68k (obs, action) pairs</text>
+<rect class="box" x="385" y="180" width="230" height="70" rx="8"/><rect x="401" y="196" width="18" height="7" rx="2" fill="#48a048"/><text class="m t" x="427" y="204">Policy network</text><text class="m s" x="401" y="232">3 → … → 4 actions</text>
+<rect class="hot" x="385" y="320" width="230" height="70" rx="8"/><rect x="401" y="336" width="18" height="7" rx="2" fill="#f47230"/><text class="m t" x="427" y="344">Genetic algorithm</text><text class="m s" x="401" y="372">select · cross · mutate</text>
+<rect class="box" x="30" y="320" width="230" height="70" rx="8"/><rect x="46" y="336" width="18" height="7" rx="2" fill="#4248c8"/><text class="m t" x="72" y="344">Evolved network</text><text class="m s" x="46" y="372">same shape, new weights</text>
+<rect x="55" y="187" width="180" height="56" rx="28" fill="#f47230" fill-opacity=".14" stroke="#f47230"/><text class="m t" x="145" y="220" text-anchor="middle" fill="#f47230" style="fill:#f47230">▶ Play</text>
+<path class="e flow" d="M260 75 H383" marker-end="url(#a)"/><text class="m l" x="322" y="67" text-anchor="middle">128 bytes of RAM</text>
+<path class="e flow" d="M615 75 H738" marker-end="url(#a)"/>
+<path class="e flow" d="M855 110 V178" marker-end="url(#a)"/><text class="m l" x="845" y="148" text-anchor="end">keep games ≥ 100 pts</text>
+<path class="e flow" d="M740 215 H617" marker-end="url(#a)"/><text class="m l" x="678" y="207" text-anchor="middle">behaviour</text><text class="m l" x="678" y="232" text-anchor="middle">cloning</text>
+<path class="e flow" d="M385 215 H237" marker-end="url(#a)"/>
+<path class="e flow" d="M500 250 V318" marker-end="url(#a)"/>
+<path class="e flow" d="M385 355 H262" marker-end="url(#o)" style="stroke:#f47230"/><text class="m l" x="323" y="345" text-anchor="middle">best of each</text><text class="m l" x="323" y="372" text-anchor="middle">generation</text>
+<path class="e flow" d="M145 320 V245" marker-end="url(#a)"/>
+</svg>

@@ -36,17 +36,9 @@ Atari Breakout, played by a neural network that never sees a pixel.
 
 ### 1. The pipeline
 
-```mermaid
-flowchart LR
-    ALE["Atari 2600 Breakout<br/>(Gymnasium + ALE)"] -->|128 bytes of RAM| SEL["Read 3 bytes<br/>ball y · ball x · paddle x"]
-    SEL --> T["Teacher<br/>hand-written rule"]
-    T -->|"keep games ≥ 100 pts<br/>(observation, action) pairs"| DS[("Dataset<br/>~68k pairs")]
-    DS -->|behaviour cloning| NN["Policy network<br/>3 → … → 4 actions"]
-    NN --> GA{{"Genetic algorithm<br/>selection · crossover · mutation"}}
-    GA -->|best of each generation| NN2["Evolved network"]
-    NN --> PLAY(["Play"])
-    NN2 --> PLAY
-```
+<p align="center">
+  <img src="docs/assets/pipeline.svg" alt="Pipeline: Breakout RAM reduced to 3 bytes, a hand-written teacher builds a dataset of about 68k pairs, behaviour cloning trains the policy network, a genetic algorithm evolves it" width="100%">
+</p>
 
 ### 2. The network
 
@@ -62,22 +54,9 @@ The teacher is three lines of code: *if the ball is left of the paddle go left, 
 
 ### 4. Evolving the weights
 
-```mermaid
-flowchart TB
-    P["Population of 12 networks<br/>the trained one + 11 mutated copies"] --> E
-    subgraph E["Evaluate in parallel (one process per core)"]
-        direction LR
-        G["the same 4 fresh games<br/>for every individual"] --> S["fitness = mean score"]
-    end
-    E --> R["Rank"]
-    R --> K["2 elites<br/>kept untouched"]
-    R --> C["2 children<br/>elite DNA + 5 % of the other elite's genes"]
-    R --> M["8 mutated copies of the elites<br/>3 % of genes nudged"]
-    K & C & M --> N["Next generation"]
-    N -->|repeat| E
-    R -.->|"every 5 generations: best plays 20 validation games"| V{{"better than the champion?"}}
-    V -->|yes| CH[("champion saved")]
-```
+<p align="center">
+  <img src="docs/assets/genetic-loop.svg" alt="Genetic loop: 12 networks play the same 4 games in parallel, are ranked, then 2 elites, 2 children and 8 mutated copies form the next generation; every 5 generations the best is validated on 20 held-out games" width="100%">
+</p>
 
 Every weight and bias is a gene; crossover and mutation work on whole weight tensors with NumPy masks. Three choices make the selection trustworthy in a game where luck is everywhere:
 
@@ -87,21 +66,9 @@ Every weight and bias is a gene; crossover and mutation work on whole weight ten
 
 ### 5. The game loop
 
-```mermaid
-sequenceDiagram
-    participant Env as Breakout (ALE)
-    participant Agent as player.py
-    participant Net as Policy network
-    loop every frame group
-        Env->>Agent: RAM (128 bytes)
-        Agent->>Net: [ball y, ball x, paddle x]
-        Net-->>Agent: P(NOOP, FIRE, RIGHT, LEFT)
-        Agent->>Env: argmax action
-        alt ball lost and not relaunched
-            Agent->>Env: FIRE
-        end
-    end
-```
+<p align="center">
+  <img src="docs/assets/game-loop.svg" alt="Game loop: Breakout sends its RAM to player.py, the network gets 3 bytes and returns action probabilities, the most likely action is played, FIRE relaunches a lost ball" width="100%">
+</p>
 
 ## Results
 
@@ -145,7 +112,7 @@ pip install -r requirements-dev.txt
 pytest -q                                                       # 5 tests, ~15 s
 python scripts/benchmark.py                                     # docs/results/benchmark.json
 python scripts/evolve.py models/base_62.18 runs/m1e-3 50 1e-3   # one logged evolution run
-python scripts/make_charts.py                                   # docs/assets/*.svg
+python scripts/make_charts.py                                   # docs/assets/benchmark-*.svg
 python scripts/record_gif.py models/base_62.18 docs/assets/demo.gif
 ```
 

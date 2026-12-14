@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" width="1000" height="420" role="img" aria-label="Game loop: for every frame group, Breakout sends its 128 RAM bytes to player.py, which passes ball y, ball x and paddle x to the network; the network returns the probability of each action and the player sends the most likely one; if the ball was lost and not relaunched, the player sends FIRE">
+<style>.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace}
+.box{fill:#161b22;stroke:#30363d} .hot{fill:#1f1610;stroke:#f47230}
+.t{font-size:14px;font-weight:700;fill:#e6edf3} .s{font-size:12px;fill:#8b949e} .l{font-size:11px;fill:#58a6ff}
+.e{stroke:#8b949e;stroke-width:1.5;fill:none;stroke-dasharray:3 4} .flow{animation:flow 1.2s linear infinite} @keyframes flow{to{stroke-dashoffset:-14}}
+@media (prefers-reduced-motion:reduce){.flow{animation:none}}
+.life{stroke:#30363d;stroke-dasharray:4 5} .msg{stroke:#58a6ff;stroke-width:1.6;fill:none} .ret{stroke:#58a6ff;stroke-width:1.6;fill:none;stroke-dasharray:6 4}
+.frame{fill:none;stroke:#30363d} .tab{fill:#21262d;stroke:#30363d} .ml{font-size:13px;fill:#e6edf3}</style>
+<defs><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#58a6ff"/></marker></defs>
+<rect width="1000" height="420" rx="16" fill="#0d1117"/>
+<rect class="box" x="70" y="24" width="200" height="40" rx="8"/><text class="m t" x="170" y="49" text-anchor="middle">Breakout (ALE)</text>
+<rect class="box" x="400" y="24" width="200" height="40" rx="8"/><text class="m t" x="500" y="49" text-anchor="middle">player.py</text>
+<rect class="hot" x="730" y="24" width="200" height="40" rx="8"/><text class="m t" x="830" y="49" text-anchor="middle" style="fill:#f47230">Policy network</text>
+<path class="life" d="M170 64 V400 M500 64 V400 M830 64 V400"/>
+<rect class="frame" x="40" y="88" width="920" height="304" rx="6"/><path class="tab" d="M40 88 H112 V102 L102 112 H40 Z"/><text class="m s" x="48" y="105" style="fill:#e6edf3;font-weight:700">loop</text><text class="m s" x="124" y="105">every frame group</text>
+<path class="msg" d="M170 145 H498" marker-end="url(#b)"/><text class="m ml" x="335" y="137" text-anchor="middle">RAM (128 bytes)</text>
+<path class="msg" d="M500 190 H828" marker-end="url(#b)"/><text class="m ml" x="665" y="182" text-anchor="middle">[ball y, ball x, paddle x]</text>
+<path class="ret" d="M830 235 H502" marker-end="url(#b)"/><text class="m ml" x="665" y="227" text-anchor="middle">P(NOOP, FIRE, RIGHT, LEFT)</text>
+<path class="msg" d="M500 280 H172" marker-end="url(#b)"/><text class="m ml" x="335" y="272" text-anchor="middle">argmax action</text>
+<rect class="frame" x="70" y="302" width="860" height="76" rx="6" style="stroke:#f47230;stroke-opacity:.6"/><path class="tab" d="M70 302 H130 V316 L120 326 H70 Z" style="stroke:#f47230;stroke-opacity:.6"/><text class="m s" x="78" y="319" style="fill:#f47230;font-weight:700">alt</text><text class="m s" x="142" y="319">ball lost and not relaunched</text>
+<path class="msg" d="M500 356 H172" marker-end="url(#b)" style="stroke:#f47230"/><text class="m ml" x="335" y="348" text-anchor="middle" style="fill:#f47230">FIRE</text>
+</svg>
